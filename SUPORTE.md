@@ -1,9 +1,7 @@
-# Suporte
+# Suporte da YNEVA
 
-Encontrou algum problema?
+Caso encontre algum problema ou tenha sugestões de melhoria, entre em contato pelos canais oficiais do projeto.
 
-Entre em contato com a equipe do E-Fis+.
-
-Versão
+## Versão atual
 
 Beta 0.1.0

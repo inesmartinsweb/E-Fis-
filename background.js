@@ -2,9 +2,9 @@
 
 /*
  * Este arquivo executa tarefas em segundo plano
- * da extensão E-Fis+.
+ * da extensão YNEVA+.
  */
 
 chrome.runtime.onInstalled.addListener(function () {
-    console.log('E-Fis+ instalada ou atualizada com sucesso.');
+    console.log('YNEVA+ instalada ou atualizada com sucesso.');
 });

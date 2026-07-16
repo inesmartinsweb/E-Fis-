@@ -1,6 +1,6 @@
 /**
  * ============================================================
- * E-Fis+
+ * YNEVA+
  * Pesquisa Global de Classificadores
  * Arquivo: servico-classificadores.js
  * ============================================================
@@ -106,7 +106,7 @@
         typeof window.EFisURL.localizarUrlListagemClassificadores !== 'function'
     ) {
         throw new Error(
-            '[E-Fis+] O utilitário de URL não foi carregado.'
+            '[YNEVA+] O utilitário de URL não foi carregado.'
         );
     }
 
@@ -115,12 +115,12 @@
 
     if (!urlOriginal) {
         throw new Error(
-            '[E-Fis+] Não foi possível localizar a URL do DataTables.'
+            '[YNEVA+] Não foi possível localizar a URL do DataTables.'
         );
     }
 
     console.log(
-        '[E-Fis+] URL original localizada:',
+        '[YNEVA+] URL original localizada:',
         urlOriginal
     );
 
@@ -140,7 +140,7 @@
             typeof window.EFisHTTP.postFormularioJSON !== 'function'
         ) {
             throw new Error(
-                '[E-Fis+] O utilitário HTTP não foi carregado.'
+                '[YNEVA+] O utilitário HTTP não foi carregado.'
             );
         }
 
@@ -162,6 +162,6 @@
     };
 
     console.log(
-        '[E-Fis+] Serviço de classificadores carregado.'
+        '[YNEVA+] Serviço de classificadores carregado.'
     );
 })();

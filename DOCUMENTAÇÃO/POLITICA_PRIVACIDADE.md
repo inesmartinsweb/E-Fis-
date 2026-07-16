@@ -1,14 +1,14 @@
-# Política de Privacidade – E-Fis+
+# Política de Privacidade – YNEVA
 
 **Última atualização:** 15 de julho de 2026
 
-## 1. Sobre o E-Fis+
+## 1. Sobre o YNEVA
 
-O E-Fis+ é uma extensão para Google Chrome desenvolvida para auxiliar usuários do sistema eproc, oferecendo ferramentas de produtividade voltadas ao trabalho com execuções fiscais.
+A YNEVA é uma ferramenta para Google Chrome criada para aumentar a produtividade por meio de soluções inteligentes, intuitivas e eficientes.
 
 ## 2. Coleta de informações
 
-O E-Fis+ não coleta dados pessoais para servidores próprios.
+O YNEVA não coleta dados pessoais para servidores próprios.
 
 Todas as informações utilizadas pela extensão permanecem armazenadas localmente no navegador do usuário, salvo quando o próprio navegador sincroniza configurações por meio da conta Google.
 
@@ -27,11 +27,11 @@ Esses dados são utilizados exclusivamente para melhorar a experiência de uso.
 
 A extensão realiza requisições apenas ao sistema eproc enquanto o usuário estiver autenticado.
 
-Nenhuma informação obtida do eproc é enviada para servidores externos mantidos pelo E-Fis+.
+Nenhuma informação obtida do eproc é enviada para servidores externos mantidos pelo YNEVA.
 
 ## 5. Compartilhamento de informações
 
-O E-Fis+ não vende, compartilha ou comercializa dados dos usuários.
+O YNEVA não vende, compartilha ou comercializa dados dos usuários.
 
 ## 6. Permissões utilizadas
 
@@ -45,7 +45,7 @@ Utilizada para armazenar configurações da extensão e manter informações nec
 
 As informações armazenadas permanecem no navegador do usuário.
 
-O E-Fis+ não possui servidores próprios para armazenamento de dados.
+O YNEVA não possui servidores próprios para armazenamento de dados.
 
 ## 8. Alterações nesta política
 
@@ -55,4 +55,4 @@ Sempre que houver alterações relevantes, a data de atualização será modific
 
 ## 9. Contato
 
-Dúvidas, sugestões ou relato de problemas poderão ser encaminhados pelos canais oficiais do projeto E-Fis+.
+Dúvidas, sugestões ou relato de problemas poderão ser encaminhados pelos canais oficiais do projeto YNEVA.

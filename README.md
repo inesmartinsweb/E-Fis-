@@ -1,29 +1,32 @@
-# E-Fis+
+# YNEVA
 
-Ferramentas inteligentes para aumentar a produtividade no eproc.
+YNEVA representa a ideia de que a tecnologia deve evoluir para facilitar o trabalho das pessoas.
+
+É uma ferramenta desenvolvida para facilitar o trabalho por meio da tecnologia, de forma intuitiva e eficiente.
 
 ## Funcionalidades
 
 - Pesquisa Global de Classificadores
-- Data prevista para reativação
 - Editor de classificadores
-- Banco de dados local
+- Sincronização local da base
+- Exibição da data prevista para reativação
+- Painel de informações no popup
 
-## Tecnologias
+## Tecnologias utilizadas
 
-- Manifest V3
 - JavaScript
+- HTML
+- CSS
+- Manifest V3
 - Chrome Storage
-- HTML5
-- CSS3
 
-## Instalação
+## Instalação para testes
 
-1. Abra chrome://extensions
-2. Ative o modo desenvolvedor
-3. Clique em Carregar sem compactação
-4. Selecione a pasta E-Fis+
+1. Abra `chrome://extensions`.
+2. Ative o modo do desenvolvedor.
+3. Clique em **Carregar sem compactação**.
+4. Selecione a pasta do projeto YNEVA.
 
-## Versão
+## Versão atual
 
 Beta 0.1.0

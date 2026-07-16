@@ -1,6 +1,6 @@
 /**
  * ============================================================
- * E-Fis+
+ * YNEVA+
  * Pesquisa Global de Classificadores
  * Arquivo: editor.js
  * ============================================================
@@ -60,7 +60,7 @@
             }
         } catch (erro) {
             console.error(
-                '[E-Fis+] Não foi possível copiar o conteúdo.',
+                '[YNEVA+] Não foi possível copiar o conteúdo.',
                 erro
             );
 
@@ -85,7 +85,7 @@
     function abrir(classificador) {
         if (!classificador) {
             console.warn(
-                '[E-Fis+] Nenhum classificador foi informado ao editor.'
+                '[YNEVA+] Nenhum classificador foi informado ao editor.'
             );
 
             return;
@@ -126,7 +126,7 @@
                             margin-bottom: 4px;
                         "
                     >
-                        E-Fis+ — Editor de Classificador
+                        YNEVA+ — Editor de Classificador
                     </strong>
 
                     <span>
@@ -296,7 +296,7 @@
         }
 
         console.log(
-            '[E-Fis+] Editor aberto para:',
+            '[YNEVA+] Editor aberto para:',
             classificador.Nome
         );
     }
@@ -322,6 +322,6 @@
     };
 
     console.log(
-        '[E-Fis+] Editor de classificadores carregado.'
+        '[YNEVA+] Editor de classificadores carregado.'
     );
 })();

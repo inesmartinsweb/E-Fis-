@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "E-Fis+",
-  "short_name": "E-Fis+",
+  "name": "YNEVA",
+  "short_name": "YNEVA",
   "version": "0.1.0",
-  "description": "Ferramentas de produtividade integradas ao eproc para apoio ao trabalho com execuções fiscais.",
+  "description": "Ferramenta desenvolvida para facilitar o trabalho por meio da tecnologia, de forma intuitiva e eficiente.",
   "permissions": [
     "storage"
   ],
@@ -14,7 +14,7 @@
     "128": "icones/icon128.png"
   },
   "action": {
-    "default_title": "E-Fis+",
+    "default_title": "YNEVA",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icones/icon16.png",

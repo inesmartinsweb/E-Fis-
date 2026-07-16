@@ -1,6 +1,6 @@
 /**
  * ============================================================
- * E-Fis+
+ * YNEVA+
  * Pesquisa Global de Classificadores
  * Arquivo: sincronizador.js
  * ============================================================
@@ -18,7 +18,7 @@
      */
     async function sincronizar() {
         console.log(
-            '[E-Fis+] Iniciando sincronização completa dos classificadores...'
+            '[YNEVA+] Iniciando sincronização completa dos classificadores...'
         );
 
         const servico = window.EFisServicoClassificadores;
@@ -28,7 +28,7 @@
             typeof servico.buscarPagina !== 'function'
         ) {
             throw new Error(
-                '[E-Fis+] O serviço de classificadores não foi carregado.'
+                '[YNEVA+] O serviço de classificadores não foi carregado.'
             );
         }
 
@@ -56,7 +56,7 @@
         classificadores.push(...primeiraPagina);
 
         console.log(
-            `[E-Fis+] Progresso: ${classificadores.length} de ${total}`
+            `[YNEVA+] Progresso: ${classificadores.length} de ${total}`
         );
 
         /*
@@ -85,21 +85,21 @@
             classificadores.push(...pagina);
 
             console.log(
-                `[E-Fis+] Progresso: ${classificadores.length} de ${total}`
+                `[YNEVA+] Progresso: ${classificadores.length} de ${total}`
             );
         }
 
         console.log(
-            '[E-Fis+] Sincronização completa.'
+            '[YNEVA+] Sincronização completa.'
         );
 
         console.log(
-            '[E-Fis+] Total informado pelo servidor:',
+            '[YNEVA+] Total informado pelo servidor:',
             total
         );
 
         console.log(
-            '[E-Fis+] Total realmente recebido:',
+            '[YNEVA+] Total realmente recebido:',
             classificadores.length
         );
 
@@ -129,7 +129,7 @@
             typeof armazenamento.salvar !== 'function'
         ) {
             throw new Error(
-                '[E-Fis+] O módulo de armazenamento não foi carregado.'
+                '[YNEVA+] O módulo de armazenamento não foi carregado.'
             );
         }
 
@@ -149,6 +149,6 @@
     };
 
     console.log(
-        '[E-Fis+] Sincronizador de classificadores carregado.'
+        '[YNEVA+] Sincronizador de classificadores carregado.'
     );
 })();

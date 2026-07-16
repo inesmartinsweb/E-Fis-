@@ -1,4 +1,4 @@
-console.log("Olá, E-Fis+!");
+console.log("Olá, YNEVA+!");
 
 (function () {
     'use strict';
@@ -21,7 +21,7 @@ console.log("Olá, E-Fis+!");
             }
         } catch (erro) {
             console.error(
-                '[E-Fis+] Erro ao iniciar a extensão:',
+                '[YNEVA+] Erro ao iniciar a extensão:',
                 erro
             );
         }
@@ -33,7 +33,7 @@ console.log("Olá, E-Fis+!");
             'function'
         ) {
             console.warn(
-                '[E-Fis+] O módulo de data de reativação não foi carregado.'
+                '[YNEVA+] O módulo de data de reativação não foi carregado.'
             );
 
             return;

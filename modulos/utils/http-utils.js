@@ -1,6 +1,6 @@
 /**
  * ============================================================
- * E-Fis+
+ * YNEVA+
  * Utilitário de requisições HTTP
  * Arquivo: modulos/utils/http-utils.js
  * ============================================================
@@ -12,7 +12,7 @@
     async function postFormularioJSON(url, dados) {
         if (!url) {
             throw new Error(
-                '[E-Fis+] A URL da requisição não foi informada.'
+                '[YNEVA+] A URL da requisição não foi informada.'
             );
         }
 
@@ -41,7 +41,7 @@
 
         if (!resposta.ok) {
             throw new Error(
-                `[E-Fis+] Erro HTTP ${resposta.status}.`
+                `[YNEVA+] Erro HTTP ${resposta.status}.`
             );
         }
 
@@ -65,7 +65,7 @@
             );
 
             throw new Error(
-                '[E-Fis+] O eproc retornou uma resposta que não é um JSON válido.'
+                '[YNEVA+] O eproc retornou uma resposta que não é um JSON válido.'
             );
         }
     }
@@ -75,6 +75,6 @@
     };
 
     console.log(
-        '[E-Fis+] Utilitário HTTP carregado.'
+        '[YNEVA+] Utilitário HTTP carregado.'
     );
 })();

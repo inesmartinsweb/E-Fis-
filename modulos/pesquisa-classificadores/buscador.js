@@ -1,6 +1,6 @@
 /**
  * ============================================================
- * E-Fis+
+ * YNEVA+
  * Pesquisa Global de Classificadores
  * Arquivo: buscador.js
  * ============================================================
@@ -115,6 +115,6 @@
     };
 
     console.log(
-        '[E-Fis+] Buscador de classificadores carregado.'
+        '[YNEVA+] Buscador de classificadores carregado.'
     );
 })();

@@ -1,6 +1,6 @@
 /**
  * ============================================================
- * E-Fis+
+ * YNEVA+
  * Utilitário de URL
  * Arquivo: modulos/utils/url.js
  * ============================================================
@@ -42,7 +42,7 @@
 
                 if (acao === ACAO_LISTAGEM_CLASSIFICADORES) {
                     console.log(
-                        '[E-Fis+] Requisição correta do DataTables localizada:',
+                        '[YNEVA+] Requisição correta do DataTables localizada:',
                         url.toString()
                     );
 
@@ -54,7 +54,7 @@
         }
 
         console.warn(
-            '[E-Fis+] Não foi localizada a requisição listar_datatables.'
+            '[YNEVA+] Não foi localizada a requisição listar_datatables.'
         );
 
         return null;
@@ -67,5 +67,5 @@
         localizarUrlListagemClassificadores
     };
 
-    console.log('[E-Fis+] Utilitário de URL carregado.');
+    console.log('[YNEVA+] Utilitário de URL carregado.');
 })();

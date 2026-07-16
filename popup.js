@@ -111,7 +111,7 @@ async function carregarSituacaoBase() {
         }
     } catch (erro) {
         console.error(
-            '[E-Fis+] Erro ao consultar a base local.',
+            '[YNEVA+] Erro ao consultar a base local.',
             erro
         );
 
@@ -167,7 +167,7 @@ function configurarBotoes() {
             'click',
             function () {
                 mostrarMensagem(
-                    'E-Fis+ Beta 0.1.0 — Ferramentas de produtividade integradas ao eproc para apoio ao trabalho com execuções fiscais.'
+                    'YNEVA+ Beta 0.1.0 — Ferramenta desenvolvida para facilitar o trabalho por meio da tecnologia, de forma intuitiva e eficiente.'
                 );
             }
         );

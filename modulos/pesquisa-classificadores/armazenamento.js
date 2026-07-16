@@ -1,6 +1,6 @@
 /**
  * ============================================================
- * E-Fis+
+ * YNEVA+
  * Armazenamento
  * ============================================================
  */
@@ -18,7 +18,7 @@
         });
 
         console.log(
-            `[E-Fis+] ${classificadores.length} classificadores salvos.`
+            `[YNEVA+] ${classificadores.length} classificadores salvos.`
         );
     }
 
@@ -47,7 +47,7 @@
         ]);
 
         console.log(
-            '[E-Fis+] Base removida.'
+            '[YNEVA+] Base removida.'
         );
     }
 
@@ -62,7 +62,7 @@
     };
 
     console.log(
-        '[E-Fis+] Armazenamento carregado.'
+        '[YNEVA+] Armazenamento carregado.'
     );
 
 })();

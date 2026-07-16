@@ -1,6 +1,6 @@
 /**
  * ============================================================
- * E-Fis+
+ * YNEVA+
  * Pesquisa Global de Classificadores
  * Arquivo: interface.js
  * ============================================================
@@ -144,7 +144,7 @@
                         typeof editor.abrir !== 'function'
                     ) {
                         console.warn(
-                            '[E-Fis+] O editor de classificadores não foi carregado.'
+                            '[YNEVA+] O editor de classificadores não foi carregado.'
                         );
 
                         return;
@@ -243,7 +243,7 @@
             typeof buscador.pesquisar !== 'function'
         ) {
             console.warn(
-                '[E-Fis+] O buscador não foi carregado.'
+                '[YNEVA+] O buscador não foi carregado.'
             );
 
             return;
@@ -323,7 +323,7 @@
             }
         } catch (erro) {
             console.error(
-                '[E-Fis+] Erro ao consultar a base local.',
+                '[YNEVA+] Erro ao consultar a base local.',
                 erro
             );
 
@@ -374,7 +374,7 @@
             executarPesquisa();
         } catch (erro) {
             console.error(
-                '[E-Fis+] Erro durante a sincronização.',
+                '[YNEVA+] Erro durante a sincronização.',
                 erro
             );
 
@@ -402,7 +402,7 @@
 
         if (!pontoDeInsercao) {
             console.warn(
-                '[E-Fis+] A tabela de classificadores não foi localizada.'
+                '[YNEVA+] A tabela de classificadores não foi localizada.'
             );
 
             return;
@@ -415,7 +415,7 @@
         painel.innerHTML = `
             <div>
                 <strong>
-                    E-Fis+ — Pesquisa Global de Classificadores
+                    YNEVA+ — Pesquisa Global de Classificadores
                 </strong>
             </div>
 
@@ -477,7 +477,7 @@
         atualizarSituacaoBase();
 
         console.log(
-            '[E-Fis+] Interface da Pesquisa Global criada.'
+            '[YNEVA+] Interface da Pesquisa Global criada.'
         );
     }
 
@@ -487,6 +487,6 @@
     };
 
     console.log(
-        '[E-Fis+] Arquivo interface.js carregado.'
+        '[YNEVA+] Arquivo interface.js carregado.'
     );
 })();
