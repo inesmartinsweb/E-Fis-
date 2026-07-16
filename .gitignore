@@ -1,0 +1,13 @@
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
+
+# Configurações locais
+.vscode/settings.json
+
+# Logs
+*.log
+
+# Arquivos temporários
+*.tmp
+*.bak

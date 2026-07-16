@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>E-Fis+</title>
+
+    <link
+        rel="stylesheet"
+        href="popup.css"
+    >
+</head>
+
+<body>
+    <main class="painel">
+        <header class="cabecalho">
+            <div class="marca">
+                <img
+                    class="marca-logo"
+                    src="icones/icon128.png"
+                    alt="Logotipo do E-Fis+"
+                >
+
+                <div class="marca-texto">
+                    <div class="titulo-versao">
+                        <h1>E-Fis+</h1>
+
+                        <span class="selo-beta">
+                            Beta
+                        </span>
+                    </div>
+
+                    <p>
+                        Inteligência para Execuções Fiscais
+                    </p>
+                </div>
+            </div>
+        </header>
+
+        <section class="conteudo">
+            <div class="secao-cabecalho">
+                <h2>Funcionalidades</h2>
+
+                <span
+                    id="statusGeral"
+                    class="status-geral"
+                >
+                    Verificando...
+                </span>
+            </div>
+
+            <label class="funcionalidade">
+                <div class="icone-funcionalidade">
+                    📅
+                </div>
+
+                <div class="texto-funcionalidade">
+                    <strong>
+                        Data prevista para reativação
+                    </strong>
+
+                    <span>
+                        Exibe a data diretamente na capa do processo.
+                    </span>
+                </div>
+
+                <input
+                    type="checkbox"
+                    id="dataReativacao"
+                >
+
+                <span class="interruptor"></span>
+            </label>
+
+            <article class="funcionalidade funcionalidade-informativa">
+                <div class="icone-funcionalidade">
+                    🔎
+                </div>
+
+                <div class="texto-funcionalidade">
+                    <strong>
+                        Pesquisa Global de Classificadores
+                    </strong>
+
+                    <span>
+                        Pesquisa por nome e conteúdo em toda a base sincronizada.
+                    </span>
+                </div>
+
+                <span class="indicador-ativo">
+                    Ativo
+                </span>
+            </article>
+
+            <section class="cartao-base">
+                <div class="cartao-base-topo">
+                    <div>
+                        <span class="rotulo-base">
+                            Base local
+                        </span>
+
+                        <strong id="quantidadeClassificadores">
+                            Consultando...
+                        </strong>
+                    </div>
+
+                    <span
+                        id="iconeStatusBase"
+                        class="icone-status-base"
+                    >
+                        …
+                    </span>
+                </div>
+
+                <p id="dataSincronizacao">
+                    Verificando a última sincronização.
+                </p>
+            </section>
+
+            <section class="atalhos">
+                <h2>Informações</h2>
+
+                <div class="grade-atalhos">
+                    <button
+                        type="button"
+                        class="botao-atalho"
+                        id="botaoNovidades"
+                    >
+                        <span>✨</span>
+                        <span>Novidades</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="botao-atalho"
+                        id="botaoSobre"
+                    >
+                        <span>ⓘ</span>
+                        <span>Sobre</span>
+                    </button>
+                </div>
+
+                <div
+                    id="mensagemPopup"
+                    class="mensagem-popup"
+                    hidden
+                ></div>
+            </section>
+        </section>
+
+        <footer class="rodape">
+            <div>
+                <strong>E-Fis+ Beta</strong>
+                <span>Versão 0.1.0</span>
+            </div>
+
+            <span class="rodape-status">
+                Extensão independente
+            </span>
+        </footer>
+    </main>
+
+    <script src="popup.js"></script>
+</body>
+</html>
