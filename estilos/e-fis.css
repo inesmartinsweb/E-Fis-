@@ -2,3 +2,495 @@
     box-sizing: border-box;
     font-family: Arial, Helvetica, sans-serif;
 }
+
+/* =====================================================
+   YNEVA - Barra compacta de pesquisa
+===================================================== */
+
+.yneva-barra-pesquisa {
+    display: grid;
+    grid-template-columns: auto minmax(320px, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+
+    padding: 14px 18px;
+    margin: 0 0 12px;
+
+    border: 1px solid #e4ddff;
+    border-radius: 14px;
+
+    background: linear-gradient(
+        135deg,
+        #ffffff 0%,
+        #faf7ff 100%
+    );
+
+    box-shadow: 0 7px 20px rgba(92, 61, 245, 0.08);
+}
+
+.yneva-marca-compacta {
+    display: flex;
+    flex-direction: column;
+    min-width: 185px;
+}
+
+.yneva-marca-compacta strong {
+    color: #6846e8;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.yneva-marca-compacta span {
+    margin-top: 2px;
+
+    color: #686b78;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.yneva-campo-pesquisa {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    min-width: 0;
+    padding: 2px 13px;
+
+    border: 1px solid #dcd5f8;
+    border-radius: 10px;
+
+    background: #ffffff;
+
+    box-shadow: 0 4px 14px rgba(56, 49, 102, 0.06);
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.yneva-campo-pesquisa:focus-within {
+    border-color: #8e7bff;
+
+    box-shadow:
+        0 0 0 3px rgba(142, 123, 255, 0.14);
+}
+
+.yneva-icone-pesquisa {
+    flex: 0 0 auto;
+    font-size: 17px;
+}
+
+#efis-campo-pesquisa-classificadores {
+    width: 100%;
+    min-width: 0;
+    height: 39px;
+
+    border: 0;
+    outline: 0;
+
+    background: transparent;
+
+    color: #292936;
+    font-size: 14px;
+}
+
+#efis-campo-pesquisa-classificadores::placeholder {
+    color: #9695a3;
+}
+
+.yneva-botao-sincronizar {
+    min-height: 41px;
+    padding: 0 16px;
+
+    border: 0;
+    border-radius: 10px;
+
+    background: linear-gradient(
+        135deg,
+        #7657f6 0%,
+        #a75bed 100%
+    );
+
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 5px 14px rgba(118, 87, 246, 0.22);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.yneva-botao-sincronizar:hover {
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 7px 18px rgba(118, 87, 246, 0.3);
+}
+
+.yneva-indicadores {
+    margin-bottom: 12px;
+}
+
+.yneva-status-classificadores {
+    padding: 10px 14px;
+
+    border: 1px solid #ebe7f8;
+    border-radius: 11px;
+
+    background: #fbfaff;
+
+    color: #565866;
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.yneva-resultados-classificadores {
+    margin-top: 12px;
+}
+
+@media (max-width: 900px) {
+    .yneva-barra-pesquisa {
+        grid-template-columns: 1fr;
+    }
+
+    .yneva-marca-compacta {
+        min-width: 0;
+    }
+
+    .yneva-botao-sincronizar {
+        width: 100%;
+    }
+}
+/* Ajuste compacto da barra principal */
+
+.yneva-barra-pesquisa {
+    display: grid !important;
+    grid-template-columns: 190px minmax(300px, 1fr) auto !important;
+    align-items: center !important;
+    gap: 14px !important;
+
+    padding: 14px 18px !important;
+}
+
+.yneva-marca-compacta {
+    grid-column: 1 !important;
+}
+
+.yneva-campo-pesquisa {
+    grid-column: 2 !important;
+    width: 100% !important;
+}
+
+.yneva-botao-sincronizar {
+    grid-column: 3 !important;
+    width: auto !important;
+    white-space: nowrap;
+}
+
+/* Mantém tudo na mesma linha mesmo em telas menores */
+@media (max-width: 900px) {
+    .yneva-barra-pesquisa {
+        grid-template-columns: 170px minmax(220px, 1fr) auto !important;
+    }
+
+    .yneva-botao-sincronizar {
+        width: auto !important;
+    }
+}
+
+.yneva-logo-mini {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: linear-gradient(
+        135deg,
+        #8e7bff 0%,
+        #f77db9 100%
+    );
+
+    color: #ffffff;
+
+    font-size: 22px;
+    font-weight: 800;
+
+    box-shadow:
+        0 6px 16px rgba(126,92,245,.25);
+}
+
+.yneva-marca-compacta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+
+    min-width: 170px;
+}
+
+.yneva-marca-compacta span {
+    font-size: 14px;
+    font-weight: 600;
+    color: #5a5d6d;
+}
+
+/* =====================================================
+   YNEVA - Cards dos resultados
+===================================================== */
+
+.efis-resultado-classificador {
+    margin-top: 12px;
+    padding: 18px;
+
+    border: 1px solid #e6e1f5;
+    border-radius: 14px;
+
+    background: #ffffff;
+
+    box-shadow:
+        0 5px 18px rgba(66, 50, 120, 0.06);
+
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.efis-resultado-classificador:hover {
+    transform: translateY(-2px);
+
+    border-color: #cfc2ff;
+
+    box-shadow:
+        0 9px 24px rgba(90, 62, 165, 0.12);
+}
+
+.yneva-resultado-cabecalho {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+
+    margin-bottom: 14px;
+}
+
+.yneva-resultado-titulo-bloco {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 0;
+}
+
+.yneva-resultado-icone {
+    flex: 0 0 auto;
+
+    font-size: 18px;
+    line-height: 1.4;
+}
+
+.yneva-resultado-titulo {
+    color: #302d3c;
+
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+.yneva-resultado-selo {
+    flex: 0 0 auto;
+
+    padding: 4px 9px;
+
+    border-radius: 999px;
+
+    background: #f1edff;
+
+    color: #6846e8;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+
+.yneva-resultado-rotulo {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: #777383;
+
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.yneva-resultado-trecho {
+    display: -webkit-box;
+    overflow: hidden;
+
+    margin-bottom: 16px;
+
+    color: #53505e;
+
+    font-size: 13px;
+    line-height: 1.6;
+
+    white-space: normal;
+
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+}
+
+.yneva-resultado-rodape {
+    display: flex;
+    justify-content: flex-end;
+
+    padding-top: 13px;
+
+    border-top: 1px solid #f0edf7;
+}
+
+.yneva-botao-abrir-classificador {
+    min-height: 38px;
+    padding: 0 14px;
+
+    border: 0;
+    border-radius: 9px;
+
+    background: linear-gradient(
+        135deg,
+        #7657f6 0%,
+        #ad5bec 100%
+    );
+
+    color: #ffffff;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 5px 14px rgba(118, 87, 246, 0.2);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.yneva-botao-abrir-classificador:hover {
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 7px 18px rgba(118, 87, 246, 0.3);
+}
+
+/* =====================================================
+   YNEVA - Refinamentos dos resultados
+===================================================== */
+
+.yneva-resumo-resultados {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+
+    margin: 8px 0 2px;
+    padding: 7px 11px;
+
+    border: 1px solid #e2dcfa;
+    border-radius: 999px;
+
+    background: #f7f4ff;
+
+    color: #5c5870;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.yneva-resumo-resultados strong {
+    color: #6846e8;
+    font-size: 13px;
+}
+
+.yneva-lista-resultados {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    margin-top: 8px;
+}
+
+.efis-resultado-classificador {
+    margin-top: 0;
+    padding: 14px 16px;
+
+    border-radius: 12px;
+}
+
+.yneva-resultado-cabecalho {
+    margin-bottom: 10px;
+}
+
+.yneva-resultado-titulo {
+    font-size: 14px;
+}
+
+.yneva-resultado-rotulo {
+    margin-bottom: 5px;
+}
+
+.yneva-resultado-trecho {
+    margin-bottom: 11px;
+
+    font-size: 12.5px;
+    line-height: 1.55;
+
+    -webkit-line-clamp: 3;
+}
+
+.yneva-resultado-rodape {
+    padding-top: 10px;
+}
+
+.yneva-botao-abrir-classificador {
+    min-height: 34px;
+    padding: 0 12px;
+
+    font-size: 11.5px;
+}
+
+.yneva-termo-destacado {
+    padding: 1px 3px;
+
+    border-radius: 4px;
+
+    background: #eee8ff;
+
+    color: #5f38d6;
+
+    font-weight: 700;
+}
+
+.yneva-sem-resultados {
+    margin-top: 12px;
+    padding: 16px;
+
+    border: 1px solid #e5e0f3;
+    border-radius: 12px;
+
+    background: #faf9ff;
+
+    color: #62606e;
+    font-size: 13px;
+}

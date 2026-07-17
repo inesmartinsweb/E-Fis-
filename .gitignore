@@ -11,3 +11,5 @@ Thumbs.db
 # Arquivos temporários
 *.tmp
 *.bak
+# Arquivos e pacotes de publicação
+PUBLICAÇÃO/

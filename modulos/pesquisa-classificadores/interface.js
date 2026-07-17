@@ -1,6 +1,6 @@
 /**
  * ============================================================
- * YNEVA+
+ * YNEVA
  * Pesquisa Global de Classificadores
  * Arquivo: interface.js
  * ============================================================
@@ -10,8 +10,7 @@
     'use strict';
 
     const ID_PAINEL = 'efis-pesquisa-classificadores';
-    const LIMITE_RESULTADOS_EXIBIDOS = 100;
-
+    
     let baseClassificadores = [];
 
     function paginaDeClassificadores() {
@@ -43,6 +42,82 @@
         elemento.innerHTML = String(valor || '');
 
         return elemento.textContent || '';
+    }
+
+    function normalizarTexto(valor) {
+        return String(valor || '')
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .toLowerCase()
+            .replace(/\s+/g, ' ')
+            .trim();
+    }
+
+    function criarTextoCompletoPesquisa(classificador) {
+        return normalizarTexto(
+            [
+                classificador.Nome,
+                classificador.FiltroPalavras,
+                removerHTML(classificador.Filtro),
+                classificador.PromptLlmPromptVersao
+            ]
+                .filter(Boolean)
+                .join(' ')
+        );
+    }
+
+    function obterModoPesquisa() {
+        const opcaoSelecionada = document.querySelector(
+            'input[name="yneva-modo-pesquisa"]:checked'
+        );
+
+        return opcaoSelecionada
+            ? opcaoSelecionada.value
+            : 'frase';
+    }
+
+    function pesquisarClassificadores(termo, modoPesquisa) {
+        const termoNormalizado = normalizarTexto(termo);
+
+        if (!termoNormalizado) {
+            return [];
+        }
+
+        if (modoPesquisa === 'palavras') {
+            const palavras = termoNormalizado
+                .split(' ')
+                .filter(Boolean);
+
+            return baseClassificadores.filter(
+                function (classificador) {
+                    const textoCompleto =
+                        criarTextoCompletoPesquisa(
+                            classificador
+                        );
+
+                    return palavras.every(
+                        function (palavra) {
+                            return textoCompleto.includes(
+                                palavra
+                            );
+                        }
+                    );
+                }
+            );
+        }
+
+        return baseClassificadores.filter(
+            function (classificador) {
+                const textoCompleto =
+                    criarTextoCompletoPesquisa(
+                        classificador
+                    );
+
+                return textoCompleto.includes(
+                    termoNormalizado
+                );
+            }
+        );
     }
 
     function criarTrecho(classificador) {
@@ -94,179 +169,348 @@
         areaResultados.hidden = true;
     }
 
-    function criarCartaoResultado(classificador) {
-        const cartao = document.createElement('article');
+    function limparNomeClassificador(nome) {
+    return String(nome || '')
+        .replace(/\s*-\s*GLOBAL\b/gi, '')
+        .replace(/\s{2,}/g, ' ')
+        .trim();
+}
 
-        cartao.className = 'efis-resultado-classificador';
+function escaparExpressaoRegular(valor) {
+    return String(valor).replace(
+        /[.*+?^${}()|[\]\\]/g,
+        '\\$&'
+    );
+}
 
-        cartao.style.border = '1px solid #cccccc';
-        cartao.style.borderRadius = '6px';
-        cartao.style.padding = '10px';
-        cartao.style.marginTop = '8px';
-        cartao.style.backgroundColor = '#ffffff';
+function criarTrechoDestacado(
+    texto,
+    termoPesquisa,
+    modoPesquisa
+) {
+    const fragmento = document.createDocumentFragment();
 
-        const nome = document.createElement('strong');
+    const textoOriginal = String(texto || '');
 
-        nome.textContent =
-            classificador.Nome || 'Classificador sem nome';
+    if (!termoPesquisa) {
+        fragmento.appendChild(
+            document.createTextNode(textoOriginal)
+        );
 
-        nome.style.display = 'block';
-        nome.style.marginBottom = '6px';
-
-        const trecho = document.createElement('div');
-
-        trecho.textContent = criarTrecho(classificador);
-        trecho.style.whiteSpace = 'pre-wrap';
-        trecho.style.marginBottom = '8px';
-
-        const linkEdicao = obterLinkEdicao(classificador);
-
-        cartao.appendChild(nome);
-        cartao.appendChild(trecho);
-
-        if (linkEdicao) {
-            const botaoAbrir = document.createElement('button');
-
-            botaoAbrir.type = 'button';
-            botaoAbrir.textContent = 'Abrir classificador';
-
-            botaoAbrir.style.padding = '6px 10px';
-            botaoAbrir.style.cursor = 'pointer';
-
-            botaoAbrir.addEventListener(
-                'click',
-                function () {
-                    const editor =
-                        window.EFisEditorClassificadores;
-
-                    if (
-                        !editor ||
-                        typeof editor.abrir !== 'function'
-                    ) {
-                        console.warn(
-                            '[YNEVA+] O editor de classificadores não foi carregado.'
-                        );
-
-                        return;
-                    }
-
-                    editor.abrir(classificador);
-                }
-            );
-
-            cartao.appendChild(botaoAbrir);
-        }
-
-        return cartao;
+        return fragmento;
     }
 
-    function exibirResultados(resultados) {
-        const areaResultados = document.getElementById(
-            'efis-resultados-classificadores'
+    let partesPesquisa = [];
+
+    if (modoPesquisa === 'palavras') {
+        partesPesquisa = termoPesquisa
+            .trim()
+            .split(/\s+/)
+            .filter(Boolean);
+    } else {
+        partesPesquisa = [
+            termoPesquisa.trim()
+        ];
+    }
+
+    if (partesPesquisa.length === 0) {
+        fragmento.appendChild(
+            document.createTextNode(textoOriginal)
         );
 
-        if (!areaResultados) {
-            return;
-        }
+        return fragmento;
+    }
 
-        areaResultados.innerHTML = '';
-        areaResultados.hidden = false;
+    const expressao = new RegExp(
+        `(${partesPesquisa
+            .map(escaparExpressaoRegular)
+            .join('|')})`,
+        'gi'
+    );
 
-        if (resultados.length === 0) {
-            const mensagem = document.createElement('div');
+    const partesTexto = textoOriginal.split(expressao);
 
-            mensagem.textContent =
-                'Nenhum classificador foi encontrado.';
-
-            areaResultados.appendChild(mensagem);
-
-            return;
-        }
-
-        const resumo = document.createElement('div');
-
-        const quantidadeExibida = Math.min(
-            resultados.length,
-            LIMITE_RESULTADOS_EXIBIDOS
-        );
-
-        resumo.textContent =
-            `${resultados.length} resultado(s) encontrado(s). ` +
-            `Exibindo ${quantidadeExibida}.`;
-
-        resumo.style.marginTop = '10px';
-        resumo.style.fontWeight = 'bold';
-
-        areaResultados.appendChild(resumo);
-
-        resultados
-            .slice(0, LIMITE_RESULTADOS_EXIBIDOS)
-            .forEach(classificador => {
-                areaResultados.appendChild(
-                    criarCartaoResultado(classificador)
+    partesTexto.forEach(function (parte) {
+        const corresponde = partesPesquisa.some(
+            function (item) {
+                return (
+                    parte.toLocaleLowerCase('pt-BR') ===
+                    item.toLocaleLowerCase('pt-BR')
                 );
-            });
+            }
+        );
 
-        if (resultados.length > LIMITE_RESULTADOS_EXIBIDOS) {
-            const aviso = document.createElement('div');
+        if (corresponde) {
+            const destaque =
+                document.createElement('mark');
 
-            aviso.textContent =
-                'Digite mais palavras para refinar a pesquisa.';
+            destaque.className =
+                'yneva-termo-destacado';
 
-            aviso.style.marginTop = '10px';
+            destaque.textContent = parte;
 
-            areaResultados.appendChild(aviso);
+            fragmento.appendChild(destaque);
+        } else {
+            fragmento.appendChild(
+                document.createTextNode(parte)
+            );
         }
+    });
+
+    return fragmento;
+}
+
+    function criarCartaoResultado(
+    classificador,
+    termoPesquisa,
+    modoPesquisa
+) {
+    const cartao = document.createElement('article');
+
+    cartao.className =
+        'efis-resultado-classificador';
+
+    const cabecalho = document.createElement('div');
+
+    cabecalho.className =
+        'yneva-resultado-cabecalho';
+
+    const blocoTitulo = document.createElement('div');
+
+    blocoTitulo.className =
+        'yneva-resultado-titulo-bloco';
+
+    const icone = document.createElement('span');
+
+    icone.className =
+        'yneva-resultado-icone';
+
+    icone.textContent = '📄';
+
+    const nomeOriginal =
+        classificador.Nome ||
+        'Classificador sem nome';
+
+    const nome = document.createElement('strong');
+
+    nome.className =
+        'yneva-resultado-titulo';
+
+    nome.textContent =
+        limparNomeClassificador(nomeOriginal);
+
+    blocoTitulo.appendChild(icone);
+    blocoTitulo.appendChild(nome);
+
+    cabecalho.appendChild(blocoTitulo);
+
+    if (
+        String(nomeOriginal)
+            .toUpperCase()
+            .includes('GLOBAL')
+    ) {
+        const selo = document.createElement('span');
+
+        selo.className =
+            'yneva-resultado-selo';
+
+        selo.textContent = 'GLOBAL';
+
+        cabecalho.appendChild(selo);
     }
+
+    const rotuloTrecho =
+        document.createElement('span');
+
+    rotuloTrecho.className =
+        'yneva-resultado-rotulo';
+
+    rotuloTrecho.textContent =
+        'Trecho encontrado';
+
+    const trecho = document.createElement('div');
+
+    trecho.className =
+        'yneva-resultado-trecho';
+
+    trecho.appendChild(
+        criarTrechoDestacado(
+            criarTrecho(classificador),
+            termoPesquisa,
+            modoPesquisa
+        )
+    );
+
+    const rodape = document.createElement('div');
+
+    rodape.className =
+        'yneva-resultado-rodape';
+
+    const linkEdicao =
+        obterLinkEdicao(classificador);
+
+    if (linkEdicao) {
+        const botaoAbrir =
+            document.createElement('button');
+
+        botaoAbrir.type = 'button';
+
+        botaoAbrir.className =
+            'yneva-botao-abrir-classificador';
+
+        botaoAbrir.textContent =
+            'Abrir →';
+
+        botaoAbrir.addEventListener(
+            'click',
+            function () {
+                const editor =
+                    window
+                        .EFisEditorClassificadores;
+
+                if (
+                    !editor ||
+                    typeof editor.abrir !==
+                        'function'
+                ) {
+                    console.warn(
+                        '[YNEVA] O editor de classificadores não foi carregado.'
+                    );
+
+                    return;
+                }
+
+                editor.abrir(classificador);
+            }
+        );
+
+        rodape.appendChild(botaoAbrir);
+    }
+
+    cartao.appendChild(cabecalho);
+    cartao.appendChild(rotuloTrecho);
+    cartao.appendChild(trecho);
+    cartao.appendChild(rodape);
+
+    return cartao;
+}
+
+    function exibirResultados(
+    resultados,
+    termoPesquisa,
+    modoPesquisa
+) {
+    const areaResultados = document.getElementById(
+        'efis-resultados-classificadores'
+    );
+
+    if (!areaResultados) {
+        return;
+    }
+
+    areaResultados.innerHTML = '';
+    areaResultados.hidden = false;
+
+    if (resultados.length === 0) {
+        const mensagem =
+            document.createElement('div');
+
+        mensagem.className =
+            'yneva-sem-resultados';
+
+        mensagem.textContent =
+            'Nenhum classificador foi encontrado.';
+
+        areaResultados.appendChild(mensagem);
+
+        return;
+    }
+
+    const resumo =
+        document.createElement('div');
+
+    resumo.className =
+        'yneva-resumo-resultados';
+
+    resumo.innerHTML = `
+        <strong>${resultados.length}</strong>
+        ${
+            resultados.length === 1
+                ? 'resultado encontrado'
+                : 'resultados encontrados'
+        }
+    `;
+
+    areaResultados.appendChild(resumo);
+
+    const lista =
+        document.createElement('div');
+
+    lista.className =
+        'yneva-lista-resultados';
+
+    resultados.forEach(
+        function (classificador) {
+            lista.appendChild(
+                criarCartaoResultado(
+                    classificador,
+                    termoPesquisa,
+                    modoPesquisa
+                )
+            );
+        }
+    );
+
+    areaResultados.appendChild(lista);
+}
 
     function executarPesquisa() {
-        const campoPesquisa = document.getElementById(
-            'efis-campo-pesquisa-classificadores'
-        );
-
-        const buscador =
-            window.EFisPesquisaClassificadoresBuscador;
+        const campoPesquisa =
+            document.getElementById(
+                'efis-campo-pesquisa-classificadores'
+            );
 
         if (!campoPesquisa) {
             return;
         }
 
-        const termo = campoPesquisa.value.trim();
+        const termo =
+            campoPesquisa.value.trim();
 
         if (!termo) {
             limparResultados();
             return;
         }
 
-        if (
-            !buscador ||
-            typeof buscador.pesquisar !== 'function'
-        ) {
-            console.warn(
-                '[YNEVA+] O buscador não foi carregado.'
-            );
+        const modoPesquisa =
+            obterModoPesquisa();
 
-            return;
-        }
+        const resultados =
+    pesquisarClassificadores(
+        termo,
+        modoPesquisa
+    );
 
-        const resultados = buscador.pesquisar(
-            baseClassificadores,
-            termo
-        );
-
-        exibirResultados(resultados);
+exibirResultados(
+    resultados,
+    termo,
+    modoPesquisa
+);
     }
 
     async function atualizarSituacaoBase() {
-        const status = document.getElementById(
-            'efis-status-classificadores'
-        );
+        const status =
+            document.getElementById(
+                'efis-status-classificadores'
+            );
 
-        const botao = document.getElementById(
-            'efis-sincronizar-classificadores'
-        );
+        const botao =
+            document.getElementById(
+                'efis-sincronizar-classificadores'
+            );
 
-        const armazenamento = window.EFisArmazenamento;
+        const armazenamento =
+            window.EFisArmazenamento;
 
         if (!status) {
             return;
@@ -274,7 +518,8 @@
 
         if (
             !armazenamento ||
-            typeof armazenamento.carregar !== 'function'
+            typeof armazenamento.carregar !==
+                'function'
         ) {
             status.textContent =
                 'O módulo de armazenamento não foi carregado.';
@@ -283,17 +528,23 @@
         }
 
         try {
-            const dados = await armazenamento.carregar();
+            const dados =
+                await armazenamento.carregar();
 
-            baseClassificadores = Array.isArray(
-                dados.classificadores
-            )
-                ? dados.classificadores
-                : [];
+            baseClassificadores =
+                Array.isArray(
+                    dados.classificadores
+                )
+                    ? dados.classificadores
+                    : [];
 
-            if (baseClassificadores.length === 0) {
+            if (
+                baseClassificadores.length === 0
+            ) {
                 status.innerHTML = `
-                    <strong>Nenhum classificador sincronizado.</strong>
+                    <strong>
+                        Nenhum classificador sincronizado.
+                    </strong>
                     <br>
                     Clique no botão para criar a base local.
                 `;
@@ -309,9 +560,12 @@
             }
 
             status.innerHTML = `
-                <strong>✅ Base sincronizada</strong>
+                <strong>
+                    ✅ Base sincronizada
+                </strong>
                 <br>
-                ${baseClassificadores.length} classificadores salvos
+                ${baseClassificadores.length}
+                classificadores salvos
                 <br>
                 Última atualização:
                 ${formatarData(dados.data)}
@@ -323,7 +577,7 @@
             }
         } catch (erro) {
             console.error(
-                '[YNEVA+] Erro ao consultar a base local.',
+                '[YNEVA] Erro ao consultar a base local.',
                 erro
             );
 
@@ -333,20 +587,24 @@
     }
 
     async function executarSincronizacao() {
-        const status = document.getElementById(
-            'efis-status-classificadores'
-        );
+        const status =
+            document.getElementById(
+                'efis-status-classificadores'
+            );
 
-        const botao = document.getElementById(
-            'efis-sincronizar-classificadores'
-        );
+        const botao =
+            document.getElementById(
+                'efis-sincronizar-classificadores'
+            );
 
         const sincronizador =
-            window.EFisPesquisaClassificadoresSincronizador;
+            window
+                .EFisPesquisaClassificadoresSincronizador;
 
         if (
             !sincronizador ||
-            typeof sincronizador.sincronizar !== 'function'
+            typeof sincronizador.sincronizar !==
+                'function'
         ) {
             if (status) {
                 status.textContent =
@@ -359,7 +617,8 @@
         try {
             if (botao) {
                 botao.disabled = true;
-                botao.textContent = 'Sincronizando...';
+                botao.textContent =
+                    'Sincronizando...';
             }
 
             if (status) {
@@ -374,7 +633,7 @@
             executarPesquisa();
         } catch (erro) {
             console.error(
-                '[YNEVA+] Erro durante a sincronização.',
+                '[YNEVA] Erro durante a sincronização.',
                 erro
             );
 
@@ -389,76 +648,173 @@
         }
     }
 
+    function ocultarAvisoInformativo() {
+        const avisosInformativos =
+            document.querySelectorAll(
+                '.alert-info, .alert.alert-info'
+            );
+
+        avisosInformativos.forEach(
+            function (aviso) {
+                const textoAviso =
+                    aviso.textContent || '';
+
+                if (
+                    textoAviso.includes(
+                        'Utilize o classificador por conteúdo'
+                    )
+                ) {
+                    aviso.style.display =
+                        'none';
+                }
+            }
+        );
+    }
+
     function criarPainel() {
         if (!paginaDeClassificadores()) {
             return;
         }
 
-        if (document.getElementById(ID_PAINEL)) {
+        if (
+            document.getElementById(
+                ID_PAINEL
+            )
+        ) {
             return;
         }
 
-        const pontoDeInsercao = localizarPontoDeInsercao();
+        const pontoDeInsercao =
+            localizarPontoDeInsercao();
 
         if (!pontoDeInsercao) {
             console.warn(
-                '[YNEVA+] A tabela de classificadores não foi localizada.'
+                '[YNEVA] A tabela de classificadores não foi localizada.'
             );
 
             return;
         }
 
-        const painel = document.createElement('section');
+        ocultarAvisoInformativo();
 
-        painel.id = ID_PAINEL;
+        const painel =
+            document.createElement(
+                'section'
+            );
+
+        painel.id =
+            ID_PAINEL;
 
         painel.innerHTML = `
-            <div>
-                <strong>
-                    YNEVA+ — Pesquisa Global de Classificadores
-                </strong>
-            </div>
+            <header class="yneva-barra-pesquisa">
+                <div class="yneva-marca-compacta">
 
-            <div>
+    <div class="yneva-logo-mini">
+        Y
+    </div>
+
+    <span>
+        Pesquisar classificadores
+    </span>
+
+</div>
+
+                <div class="yneva-bloco-pesquisa">
+                    <div class="yneva-campo-pesquisa">
+                        <span
+                            class="yneva-icone-pesquisa"
+                            aria-hidden="true"
+                        >
+                            🔎
+                        </span>
+
+                        <input
+                            type="search"
+                            id="efis-campo-pesquisa-classificadores"
+                            placeholder="Digite um nome, palavra ou trecho..."
+                            autocomplete="off"
+                            aria-label="Pesquisar classificadores"
+                        >
+                    </div>
+
+                    <div class="yneva-modo-pesquisa">
+                        <span class="yneva-label-modo">
+                            Pesquisar por:
+                        </span>
+
+                        <label class="yneva-radio">
+                            <input
+                                type="radio"
+                                name="yneva-modo-pesquisa"
+                                value="frase"
+                                checked
+                            >
+
+                            <span>
+                                Frase exata
+                            </span>
+                        </label>
+
+                        <label class="yneva-radio">
+                            <input
+                                type="radio"
+                                name="yneva-modo-pesquisa"
+                                value="palavras"
+                            >
+
+                            <span>
+                                Todas as palavras
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
                 <button
                     type="button"
                     id="efis-sincronizar-classificadores"
+                    class="yneva-botao-sincronizar"
                 >
-                    Sincronizar classificadores
+                    Atualizar base
                 </button>
-            </div>
+            </header>
 
-            <div>
-                <input
-                    type="search"
-                    id="efis-campo-pesquisa-classificadores"
-                    placeholder="Pesquisar por nome ou conteúdo..."
-                    autocomplete="off"
+            <section class="yneva-indicadores">
+                <div
+                    id="efis-status-classificadores"
+                    class="yneva-status-classificadores"
                 >
-            </div>
+                    Consultando a base salva...
+                </div>
+            </section>
 
-            <div id="efis-status-classificadores">
-                Consultando a base salva...
-            </div>
-
-            <div
+            <section
                 id="efis-resultados-classificadores"
+                class="yneva-resultados-classificadores"
                 hidden
-            ></div>
+            ></section>
         `;
 
-        pontoDeInsercao.parentElement.insertBefore(
-            painel,
-            pontoDeInsercao
-        );
+        pontoDeInsercao
+            .parentElement
+            .insertBefore(
+                painel,
+                pontoDeInsercao
+            );
 
-        const botaoSincronizar = document.getElementById(
-            'efis-sincronizar-classificadores'
-        );
+        const botaoSincronizar =
+            document.getElementById(
+                'efis-sincronizar-classificadores'
+            );
 
-        const campoPesquisa = document.getElementById(
-            'efis-campo-pesquisa-classificadores'
-        );
+        const campoPesquisa =
+            document.getElementById(
+                'efis-campo-pesquisa-classificadores'
+            );
+
+        const opcoesModoPesquisa =
+            document.querySelectorAll(
+                'input[name="yneva-modo-pesquisa"]'
+            );
 
         if (botaoSincronizar) {
             botaoSincronizar.addEventListener(
@@ -474,10 +830,19 @@
             );
         }
 
+        opcoesModoPesquisa.forEach(
+            function (opcao) {
+                opcao.addEventListener(
+                    'change',
+                    executarPesquisa
+                );
+            }
+        );
+
         atualizarSituacaoBase();
 
         console.log(
-            '[YNEVA+] Interface da Pesquisa Global criada.'
+            '[YNEVA] Interface da Pesquisa Global criada.'
         );
     }
 
@@ -487,6 +852,6 @@
     };
 
     console.log(
-        '[YNEVA+] Arquivo interface.js carregado.'
+        '[YNEVA] Arquivo interface.js carregado.'
     );
 })();
